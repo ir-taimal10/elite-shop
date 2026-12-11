@@ -1,99 +1,46 @@
-const ALL_SIZES = ["XS", "S", "M", "L", "XL"];
+import "./styles.css";
+import {
+  ALL_SIZES,
+  DEFAULT_PRODUCT,
+  PRODUCTS_META,
+  WHATSAPP_NUMBER
+} from "./productsMeta.js";
 
-const PRODUCTS = [
-  {
-    id: "pijama-marie",
-    name: "Pijama Marie",
-    category: "2p",
-    categoryLabel: "2 Piezas · Entrega inmediata",
-    price: 85000,
-    image: "assets/products/pijama-marie.jpg",
-    availableSizes: ["S", "M", "L"],
-    description: "Conjunto de pantalón largo y camiseta manga larga blanca con lunares, estampado de Marie y terminaciones fucsia."
-  },
-  {
-    id: "pijama-bob-esponja-rosa",
-    name: "Pijama Bob Esponja",
-    category: "3p",
-    categoryLabel: "3 Piezas · Entrega inmediata",
-    price: 95000,
-    image: "assets/products/pijama-bob-esponja-rosa.jpg",
-    availableSizes: ["S", "M", "L"],
-    description: "Set de 3 piezas con camiseta rosa, short y pantalón largo azul cielo con estampado de Bob Esponja."
-  },
-  {
-    id: "pijama-stitch",
-    name: "Pijama Stitch",
-    category: "2p",
-    categoryLabel: "2 Piezas · Entrega inmediata",
-    price: 78000,
-    image: "assets/products/pijama-stitch.jpg",
-    availableSizes: ["XS", "S", "M", "L"],
-    description: "Conjunto corto de camiseta holgada y short azul con estampado frontal de Stitch."
-  },
-  {
-    id: "pijama-cerezas",
-    name: "Pijama Cerezas Vichy",
-    category: "3p",
-    categoryLabel: "3 Piezas · Entrega inmediata",
-    price: 95000,
-    image: "assets/products/pijama-cerezas.jpg",
-    availableSizes: ["S", "M", "L"],
-    description: "Set de 3 piezas con camiseta rosa y pantalón largo más short en cuadros vichy con cerezas."
-  },
-  {
-    id: "pijama-sulley",
-    name: "Pijama Sulley",
-    category: "2p",
-    categoryLabel: "2 Piezas · Entrega inmediata",
-    price: 85000,
-    image: "assets/products/pijama-sulley.jpg",
-    availableSizes: ["S", "M", "L"],
-    description: "Conjunto de pantalón largo y camiseta menta con estampado de Sulley."
-  },
-  {
-    id: "pijama-lotso",
-    name: "Pijama Lotso",
-    category: "2p",
-    categoryLabel: "2 Piezas · Entrega inmediata",
-    price: 85000,
-    image: "assets/products/pijama-lotso.jpg",
-    availableSizes: ["XS", "S", "M", "L"],
-    description: "Conjunto largo en tono rosa con estampado de Lotso en camiseta y pantalón."
-  },
-  {
-    id: "pijama-osito-satin",
-    name: "Pijama Osito Satín",
-    category: "3p",
-    categoryLabel: "3 Piezas · Entrega inmediata",
-    price: 98000,
-    image: "assets/products/pijama-osito-satin.jpg",
-    availableSizes: ["S", "M", "L"],
-    description: "Set de 3 piezas en acabado satinado tono beige con camiseta, short y pantalón largo."
-  },
-  {
-    id: "pijama-bob-esponja-pina",
-    name: "Pijama Bob Esponja Piña",
-    category: "3p",
-    categoryLabel: "3 Piezas · Entrega inmediata",
-    price: 95000,
-    image: "assets/products/pijama-bob-esponja-pina.jpg",
-    availableSizes: ["S", "M", "L"],
-    description: "Set de 3 piezas con camiseta azul cielo y short más pantalón largo rosa estampado."
-  },
-  {
-    id: "pijama-snoopy",
-    name: "Pijama Snoopy Sunday",
-    category: "3p",
-    categoryLabel: "3 Piezas · Entrega inmediata",
-    price: 95000,
-    image: "assets/products/pijama-snoopy.jpg",
-    availableSizes: ["S", "M", "L", "XL"],
-    description: "Set de 3 piezas con camiseta blanca y short más pantalón largo azul cielo de Snoopy."
-  }
-];
+const productModules = import.meta.glob(
+  "/assets/products/*.{jpg,jpeg,png,webp,avif,JPG,JPEG,PNG,WEBP,AVIF}",
+  { eager: true, import: "default" }
+);
 
-const WHATSAPP_NUMBER = ""; // Opcional: ej. "573001234567"
+function formatTitleFromId(id) {
+  return id
+    .replace(/[-_]+/g, " ")
+    .trim()
+    .replace(/\b\w/g, (char) => char.toUpperCase());
+}
+
+function buildProductsCatalog() {
+  return Object.entries(productModules)
+    .map(([filePath, imageUrl]) => {
+      const fileName = filePath.split("/").pop() || "";
+      const id = fileName.replace(/\.[^.]+$/, "");
+      const meta = PRODUCTS_META[id] || {};
+
+      return {
+        id,
+        image: imageUrl,
+        name: meta.name || formatTitleFromId(id),
+        category: meta.category || DEFAULT_PRODUCT.category,
+        categoryLabel: meta.categoryLabel || DEFAULT_PRODUCT.categoryLabel,
+        price: meta.price ?? DEFAULT_PRODUCT.price,
+        availableSizes: meta.availableSizes || DEFAULT_PRODUCT.availableSizes,
+        description: meta.description || DEFAULT_PRODUCT.description,
+        order: meta.order ?? Number.MAX_SAFE_INTEGER
+      };
+    })
+    .sort((a, b) => a.order - b.order || a.name.localeCompare(b.name, "es"));
+}
+
+const PRODUCTS = buildProductsCatalog();
 
 const state = {
   filter: "all",
