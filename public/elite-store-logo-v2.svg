@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 730 430" width="730" height="430" fill="none">
+  <defs>
+    <!-- Chalk texture filter for heart & barbell -->
+    <filter id="chalk-effect" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.38" numOctaves="3" seed="7" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.6" xChannelSelector="R" yChannelSelector="G" result="roughened"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="19" result="grain"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 2.8 -0.85" in="grain" result="grainMask"/>
+      <feComposite in="roughened" in2="grainMask" operator="in"/>
+    </filter>
+
+    <!-- Cut out a clean transparent halo around the barbell where it crosses the heart -->
+    <mask id="barbell-cutout-v2">
+      <rect x="0" y="0" width="820" height="620" fill="#ffffff"/>
+      <g transform="translate(632.5, 311) rotate(12.6)">
+        <line x1="-112" y1="0" x2="112" y2="0" stroke="#000000" stroke-width="16" stroke-linecap="round"/>
+        <rect x="-82.5" y="-31" width="17" height="62" rx="8.5" fill="#000000"/>
+        <rect x="-97.5" y="-23" width="17" height="46" rx="8.5" fill="#000000"/>
+        <rect x="65.5" y="-31" width="17" height="62" rx="8.5" fill="#000000"/>
+        <rect x="80.5" y="-23" width="17" height="46" rx="8.5" fill="#000000"/>
+      </g>
+    </mask>
+  </defs>
+
+  <g transform="translate(-30, -142)">
+    <!-- Subtle chalk-like, near-transparent Heart + Barbell Icon -->
+    <g opacity="0.34" filter="url(#chalk-effect)">
+      <path
+        d="M 587 384 C 577 340, 571 292, 579 265 C 588 240, 626 244, 645 278 C 674 256, 707 274, 703 310 C 699 341, 650 364, 587 384 Z"
+        fill="none"
+        stroke="#5EB6F5"
+        stroke-width="9.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        mask="url(#barbell-cutout-v2)"
+      />
+      <g transform="translate(632.5, 311) rotate(12.6)" fill="#5EB6F5">
+        <rect x="-111" y="-3.5" width="222" height="7" rx="3.5"/>
+        <rect x="-78" y="-25" width="8.5" height="50" rx="4.25"/>
+        <rect x="-93" y="-17.5" width="8.5" height="35" rx="4.25"/>
+        <rect x="69.5" y="-25" width="8.5" height="50" rx="4.25"/>
+        <rect x="84.5" y="-17.5" width="8.5" height="35" rx="4.25"/>
+      </g>
+    </g>
+
+    <!-- Prominent Bold Handwritten "Elite" -->
+    <g fill="none" stroke="#09090B" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 215 224 C 240 190, 238 158, 212 158 C 175 158, 128 224, 125 270 C 122 302, 158 313, 214 307" stroke-width="20"/>
+      <path d="M 186 310 C 138 338, 60 416, 48 482 C 40 526, 76 550, 114 548 C 174 544, 248 474, 286 404 C 318 346, 338 274, 344 224 C 347 205, 340 199, 332 200 C 320 204, 309 258, 307 346 C 306 392, 322 431, 340 431 C 354 431, 368 400, 376 376" stroke-width="19.5"/>
+      <path d="M 376 376 C 374 402, 376 429, 388 430 C 400 430, 418 394, 433 302 C 429 354, 428 416, 442 429 C 454 438, 474 416, 502 397 C 526 384, 535 372, 520 368 C 504 365, 491 388, 494 412 C 497 430, 522 432, 546 416 C 555 410, 562 403, 567 397" stroke-width="18.5"/>
+      <circle cx="386" cy="345" r="8.2" fill="#09090B" stroke="none"/>
+      <path d="M 402 336 Q 446 332, 490 334" stroke-width="12.5"/>
+    </g>
+
+    <!-- Prominent Bold Subtitle: "STORE" -->
+    <g fill="none" stroke="#09090B" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+      <!-- S (x: 316..340, y: 465..505) -->
+      <path d="M 339 470 C 334 464, 317 464, 317 474 C 317 484, 340 484, 340 495 C 340 505, 321 506, 316 499"/>
+      <!-- T (x: 372..400) -->
+      <path d="M 372 465 H 400 M 386 465 V 505"/>
+      <!-- O (x: 432..460) -->
+      <rect x="432" y="465" width="28" height="40" rx="14" ry="14"/>
+      <!-- R (x: 492..518) -->
+      <path d="M 492 505 V 465 H 507 C 517 465, 517 484, 507 484 H 492 M 506 484 L 519 505"/>
+      <!-- E (x: 550..574) -->
+      <path d="M 574 465 H 550 V 505 H 574 M 550 485 H 569"/>
+    </g>
+  </g>
+</svg>

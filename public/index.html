@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Elite Store — Catálogo</title>
+  <link rel="icon" type="image/svg+xml" href="elite-store-logo-heart.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <nav class="nav-filters" aria-label="Categorías">
+        <button class="filter-btn is-active" data-filter="all" type="button">Todas</button>
+        <button class="filter-btn" data-filter="2p" type="button">2 Piezas</button>
+        <button class="filter-btn" data-filter="3p" type="button">3 Piezas</button>
+      </nav>
+
+      <a class="brand-logo" href="#" aria-label="Elite Store Inicio">
+        <img src="elite-store-logo-heart.svg" alt="Elite Store" />
+      </a>
+
+      <div class="header-actions">
+        <button class="bag-trigger" id="bag-trigger" type="button" aria-label="Abrir bolsa de pedido">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 7h12l1 13H5L6 7z" />
+            <path d="M9 7V5a3 3 0 0 1 6 0v2" />
+          </svg>
+          <span class="bag-label">Bolsa</span>
+          <span class="bag-count" id="bag-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="catalog-main">
+    <div class="catalog-meta">
+      <span class="catalog-title">Pijamas · Entrega inmediata</span>
+      <span class="catalog-count" id="catalog-count">9 prendas</span>
+    </div>
+
+    <section class="product-grid" id="product-grid" aria-label="Catálogo de productos"></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>Elite Store</span>
+      <span>Envíos nacionales · Entrega inmediata</span>
+    </div>
+  </footer>
+
+  <!-- Quick View Modal -->
+  <div class="modal-backdrop" id="quickview-backdrop" hidden>
+    <div class="quickview-modal" role="dialog" aria-modal="true" aria-labelledby="qv-title">
+      <button class="modal-close" id="qv-close" type="button" aria-label="Cerrar">&times;</button>
+      <div class="qv-media">
+        <img id="qv-image" src="" alt="" />
+      </div>
+      <div class="qv-body">
+        <p class="qv-eyebrow" id="qv-category"></p>
+        <h2 class="qv-title" id="qv-title"></h2>
+        <p class="qv-price" id="qv-price"></p>
+        <p class="qv-desc" id="qv-desc"></p>
+
+        <div class="qv-sizes-wrap">
+          <span class="qv-sizes-label">Talla</span>
+          <div class="size-row qv-size-row" id="qv-sizes"></div>
+        </div>
+
+        <button class="btn-primary" id="qv-add" type="button">Agregar a la bolsa</button>
+        <p class="qv-feedback" id="qv-feedback" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-over Bag Drawer -->
+  <div class="drawer-backdrop" id="bag-backdrop" hidden>
+    <aside class="bag-drawer" role="dialog" aria-modal="true" aria-label="Bolsa de pedido">
+      <div class="drawer-header">
+        <h2>Tu pedido</h2>
+        <button class="modal-close" id="bag-close" type="button" aria-label="Cerrar bolsa">&times;</button>
+      </div>
+      <div class="drawer-items" id="bag-items"></div>
+      <div class="drawer-footer">
+        <div class="drawer-total">
+          <span>Total estimado</span>
+          <strong id="bag-total">$0</strong>
+        </div>
+        <button class="btn-primary" id="bag-order" type="button">Pedir por WhatsApp</button>
+      </div>
+    </aside>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
