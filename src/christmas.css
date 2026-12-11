@@ -1,107 +1,71 @@
-/* Estilos aislados de temporada navideña — retirar el 2 de enero */
+/* Estilos aislados de temporada navideña — retirar fácilmente en enero */
 
 body.is-christmas {
-  --xmas-pine: #1b4332;
-  --xmas-pine-soft: #f5f7f5;
-  --xmas-gold: #b08d57;
+  --xmas-accent: #8a6df7;
+  --xmas-sky: #7faff8;
+  background-color: #faf9ff;
 }
 
-.christmas-banner {
-  margin: 0 0 26px;
-  padding: 18px 24px;
-  background: var(--xmas-pine-soft);
-  border: 1px solid #e2e8e3;
-  display: grid;
-  grid-template-columns: 1fr 1.35fr;
-  align-items: center;
-  gap: 24px;
+.christmas-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-color: transparent;
+  background-repeat: no-repeat;
+  background-position: center bottom;
+  background-size: cover;
+  opacity: 0.3;
 }
 
-.christmas-copy {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
+body.is-christmas .site-header,
+body.is-christmas .catalog-main,
+body.is-christmas .site-footer {
+  position: relative;
+  z-index: 1;
 }
 
-.christmas-eyebrow {
-  margin: 0;
-  font-size: 11px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--xmas-gold);
-  font-weight: 500;
+body.is-christmas .site-header {
+  background: rgba(250, 249, 255, 0.82);
+  border-bottom-color: rgba(138, 109, 247, 0.14);
 }
 
-.christmas-title {
-  margin: 0;
-  font-size: 20px;
-  font-weight: 400;
-  letter-spacing: -0.01em;
-  color: var(--xmas-pine);
-}
-
-.christmas-sub {
-  margin: 0;
-  font-size: 13px;
-  color: #526056;
-  max-width: 36ch;
-}
-
-.christmas-art {
-  width: 100%;
-  display: flex;
-  justify-content: flex-end;
-}
-
-.christmas-art img {
-  width: 100%;
-  max-width: 460px;
-  height: auto;
-  display: block;
+body.is-christmas .site-footer {
+  background: rgba(250, 249, 255, 0.82);
+  border-top-color: rgba(138, 109, 247, 0.14);
 }
 
 body.is-christmas .filter-btn.is-active {
-  border-bottom-color: var(--xmas-pine);
-  color: var(--xmas-pine);
+  color: var(--xmas-accent);
+  border-bottom-color: var(--xmas-accent);
 }
 
-@media (max-width: 860px) {
-  .christmas-banner {
-    grid-template-columns: 1fr;
-    padding: 16px;
-    gap: 14px;
-    text-align: center;
-  }
+body.is-christmas .catalog-title {
+  color: #5b4b99;
+}
 
-  .christmas-copy {
-    align-items: center;
-  }
+body.is-christmas .product-title {
+  text-shadow: 0 1px 6px rgba(250, 249, 255, 0.95);
+}
 
-  .christmas-title {
-    font-size: 17px;
-  }
+body.is-christmas .product-price {
+  text-shadow: 0 1px 6px rgba(250, 249, 255, 0.95);
+}
 
-  .christmas-art {
-    justify-content: center;
-  }
+body.is-christmas .size-box {
+  background: rgba(255, 255, 255, 0.9);
+}
 
-  .christmas-art img {
-    max-width: 320px;
-  }
+body.is-christmas .size-box.is-selected {
+  background: var(--xmas-accent);
+  border-color: var(--xmas-accent);
+  color: #ffffff;
 }
 
 @media (max-width: 720px) {
-  .christmas-banner {
-    margin-bottom: 18px;
-    padding: 12px 14px;
-    gap: 10px;
-  }
-
-  .christmas-sub {
-    display: none;
-  }
-
-  .christmas-art img {
-    max-width: 240px;
+  .christmas-bg {
+    background-size: 165% auto;
+    background-position: center bottom;
+    opacity: 0.28;
   }
 }
