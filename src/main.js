@@ -1,4 +1,8 @@
 import "./styles.css";
+// TEMPORADA NAVIDEÑA: para retirar el 2 de enero, elimina estas 2 líneas (también se desactiva automáticamente el 2027-01-02)
+import { initChristmasTheme } from "./christmas.js";
+initChristmasTheme();
+
 import {
   ALL_SIZES,
   DEFAULT_PRODUCT,

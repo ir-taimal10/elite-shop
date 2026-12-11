@@ -1,0 +1,107 @@
+/* Estilos aislados de temporada navideña — retirar el 2 de enero */
+
+body.is-christmas {
+  --xmas-pine: #1b4332;
+  --xmas-pine-soft: #f5f7f5;
+  --xmas-gold: #b08d57;
+}
+
+.christmas-banner {
+  margin: 0 0 26px;
+  padding: 18px 24px;
+  background: var(--xmas-pine-soft);
+  border: 1px solid #e2e8e3;
+  display: grid;
+  grid-template-columns: 1fr 1.35fr;
+  align-items: center;
+  gap: 24px;
+}
+
+.christmas-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.christmas-eyebrow {
+  margin: 0;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--xmas-gold);
+  font-weight: 500;
+}
+
+.christmas-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--xmas-pine);
+}
+
+.christmas-sub {
+  margin: 0;
+  font-size: 13px;
+  color: #526056;
+  max-width: 36ch;
+}
+
+.christmas-art {
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.christmas-art img {
+  width: 100%;
+  max-width: 460px;
+  height: auto;
+  display: block;
+}
+
+body.is-christmas .filter-btn.is-active {
+  border-bottom-color: var(--xmas-pine);
+  color: var(--xmas-pine);
+}
+
+@media (max-width: 860px) {
+  .christmas-banner {
+    grid-template-columns: 1fr;
+    padding: 16px;
+    gap: 14px;
+    text-align: center;
+  }
+
+  .christmas-copy {
+    align-items: center;
+  }
+
+  .christmas-title {
+    font-size: 17px;
+  }
+
+  .christmas-art {
+    justify-content: center;
+  }
+
+  .christmas-art img {
+    max-width: 320px;
+  }
+}
+
+@media (max-width: 720px) {
+  .christmas-banner {
+    margin-bottom: 18px;
+    padding: 12px 14px;
+    gap: 10px;
+  }
+
+  .christmas-sub {
+    display: none;
+  }
+
+  .christmas-art img {
+    max-width: 240px;
+  }
+}
