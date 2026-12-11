@@ -70,6 +70,10 @@
         </div>
 
         <button class="btn-primary" id="qv-add" type="button">Agregar a la bolsa</button>
+        <div class="qv-bag-actions" id="qv-bag-actions" hidden>
+          <button class="btn-outline" id="qv-continue" type="button">Seguir viendo</button>
+          <button class="btn-primary" id="qv-view-bag" type="button">VER BOLSA (0)</button>
+        </div>
         <p class="qv-feedback" id="qv-feedback" aria-live="polite"></p>
       </div>
     </div>
@@ -89,8 +93,14 @@
           <strong id="bag-total">$0</strong>
         </div>
         <button class="btn-primary" id="bag-order" type="button">Pedir por WhatsApp</button>
+        <button class="btn-outline drawer-continue" id="bag-continue" type="button">Seguir agregando</button>
       </div>
     </aside>
+  </div>
+
+  <!-- Mobile Sticky Bag Bar -->
+  <div class="mobile-bag-bar" id="mobile-bag-bar" hidden>
+    <button class="btn-primary mobile-bag-btn" id="mobile-bag-btn" type="button">VER BOLSA (0)</button>
   </div>
 
   <script type="module" src="/src/main.js"></script>

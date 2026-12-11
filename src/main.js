@@ -60,6 +60,10 @@ const bagItemsEl = document.getElementById("bag-items");
 const bagTotalEl = document.getElementById("bag-total");
 const quickviewBackdrop = document.getElementById("quickview-backdrop");
 const bagBackdrop = document.getElementById("bag-backdrop");
+const mobileBagBar = document.getElementById("mobile-bag-bar");
+const mobileBagBtn = document.getElementById("mobile-bag-btn");
+const qvBagActions = document.getElementById("qv-bag-actions");
+const qvViewBagBtn = document.getElementById("qv-view-bag");
 
 function formatCOP(amount) {
   return "$" + amount.toLocaleString("es-CO");
@@ -150,10 +154,27 @@ function renderProducts() {
     price.className = "product-price";
     price.textContent = formatCOP(product.price);
 
+    const mobileAdd = document.createElement("button");
+    mobileAdd.type = "button";
+    mobileAdd.className = "product-mobile-add";
+    mobileAdd.textContent = "Agregar";
+    mobileAdd.addEventListener("click", (event) => {
+      event.stopPropagation();
+      const chosenSize = getDefaultSize(product);
+      addToBag(product.id, chosenSize);
+      mobileAdd.classList.add("is-added");
+      mobileAdd.textContent = `Agregado (${chosenSize})`;
+      window.setTimeout(() => {
+        mobileAdd.classList.remove("is-added");
+        mobileAdd.textContent = "Agregar";
+      }, 1200);
+    });
+
     card.appendChild(media);
     card.appendChild(sizeRow);
     card.appendChild(title);
     card.appendChild(price);
+    card.appendChild(mobileAdd);
     gridEl.appendChild(card);
   });
 }
@@ -176,6 +197,11 @@ function removeFromBag(index) {
 function renderBag() {
   const totalQty = state.bag.reduce((sum, item) => sum + item.qty, 0);
   bagCountEl.textContent = String(totalQty);
+  document.body.classList.toggle("has-bag-items", totalQty > 0);
+  mobileBagBar.hidden = totalQty === 0;
+  mobileBagBtn.textContent = `VER BOLSA (${totalQty})`;
+  qvBagActions.hidden = totalQty === 0;
+  qvViewBagBtn.textContent = `VER BOLSA (${totalQty})`;
   bagItemsEl.innerHTML = "";
 
   if (state.bag.length === 0) {
@@ -292,6 +318,13 @@ document.getElementById("qv-add").addEventListener("click", () => {
 
 document.getElementById("bag-trigger").addEventListener("click", openBag);
 document.getElementById("bag-close").addEventListener("click", closeBag);
+document.getElementById("bag-continue").addEventListener("click", closeBag);
+mobileBagBtn.addEventListener("click", openBag);
+document.getElementById("qv-continue").addEventListener("click", closeQuickView);
+qvViewBagBtn.addEventListener("click", () => {
+  closeQuickView();
+  openBag();
+});
 bagBackdrop.addEventListener("click", (e) => {
   if (e.target === bagBackdrop) closeBag();
 });
