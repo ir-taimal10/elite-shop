@@ -15,7 +15,7 @@ body.is-christmas {
   background-repeat: no-repeat;
   background-position: center bottom;
   background-size: cover;
-  opacity: 0.3;
+  opacity: 0.11;
 }
 
 body.is-christmas .site-header,
@@ -66,6 +66,6 @@ body.is-christmas .size-box.is-selected {
   .christmas-bg {
     background-size: 165% auto;
     background-position: center bottom;
-    opacity: 0.28;
+    opacity: 0.1;
   }
 }
