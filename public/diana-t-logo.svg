@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 430" width="900" height="430" fill="none">
+  <!-- Heart icon only, matching Elite Store sky-blue (#94D4FF) -->
+  <path
+    d="M 758 306 C 748 262, 742 214, 750 187 C 759 162, 797 166, 816 200 C 845 178, 878 196, 874 232 C 870 263, 821 286, 758 306 Z"
+    fill="none"
+    stroke="#94D4FF"
+    stroke-width="11"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <!-- Handwritten "Diana T" -->
+  <g fill="none" stroke="#09090B" stroke-linecap="round" stroke-linejoin="round">
+    <!-- D: sweeping cursive capital D -->
+    <path d="M 164 102 C 142 152, 114 252, 102 326 C 96 356, 72 362, 62 346 C 52 330, 74 308, 120 310 C 188 314, 246 266, 250 184 C 254 112, 204 72, 140 78 C 94 82, 68 114, 66 150" stroke-width="19.5"/>
+
+    <!-- i stem flowing smoothly to a1 -->
+    <path d="M 272 288 C 284 268, 294 248, 298 232 C 292 264, 290 296, 300 306 C 309 314, 321 298, 330 276" stroke-width="18.5"/>
+    <!-- i dot -->
+    <circle cx="304" cy="192" r="8.2" fill="#09090B" stroke="none"/>
+
+    <!-- a1 -> n -> a2 continuous smooth flow -->
+    <path d="M 382 248 C 368 230, 342 232, 330 260 C 320 286, 332 308, 352 308 C 370 307, 382 278, 386 244 C 380 278, 382 306, 396 307 C 408 308, 418 282, 424 240 C 422 272, 422 296, 422 306 C 426 270, 444 238, 464 238 C 478 238, 478 264, 474 294 C 472 308, 488 308, 504 282" stroke-width="18.5"/>
+    <path d="M 556 248 C 542 230, 516 232, 504 260 C 494 286, 506 308, 526 308 C 544 307, 556 278, 560 244 C 554 278, 558 304, 572 306 C 584 308, 598 294, 610 276" stroke-width="18.5"/>
+
+    <!-- T: expressive cursive capital T -->
+    <path d="M 622 114 Q 682 100, 744 94" stroke-width="17.5"/>
+    <path d="M 688 104 C 680 168, 666 246, 662 292 C 660 314, 676 320, 698 302" stroke-width="19"/>
+  </g>
+
+  <!-- Subtitle: "TIENDA DE ROPA" -->
+  <g fill="none" stroke="#09090B" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round">
+    <!-- TIENDA -->
+    <path d="M 234 356 H 256 M 245 356 V 388"/>
+    <path d="M 274 356 V 388"/>
+    <path d="M 312 356 H 294 V 388 H 312 M 294 372 H 308"/>
+    <path d="M 330 388 V 356 L 350 388 V 356"/>
+    <path d="M 370 356 V 388 H 380 C 390 388, 392 356, 380 356 Z"/>
+    <path d="M 408 388 L 419 356 L 430 388 M 412 378 H 426"/>
+
+    <!-- DE -->
+    <path d="M 470 356 V 388 H 480 C 490 388, 492 356, 480 356 Z"/>
+    <path d="M 528 356 H 510 V 388 H 528 M 510 372 H 524"/>
+
+    <!-- ROPA -->
+    <path d="M 566 388 V 356 H 578 C 586 356, 586 371, 578 371 H 566 M 577 371 L 587 388"/>
+    <rect x="605" y="356" width="22" height="32" rx="11" ry="11"/>
+    <path d="M 645 388 V 356 H 657 C 665 356, 665 372, 657 372 H 645"/>
+    <path d="M 680 388 L 691 356 L 702 388 M 684 378 H 698"/>
+  </g>
+</svg>
