@@ -100,5 +100,14 @@ export const PRODUCTS_META = {
     availableSizes: ["S", "M", "L", "XL"],
     description: "Set de 3 piezas con camiseta blanca y short más pantalón largo azul cielo de Snoopy.",
     order: 9
+  },
+  "cafe-del-sur": {
+    name: "Café del Sur",
+    category: "variedades",
+    categoryLabel: "Variedades · Media libra · Popayán y Cali",
+    price: 30000,
+    availableSizes: [],
+    description: "Buen café tostado del sur, disponible por media libra en Popayán y Cali.",
+    order: 10
   }
 };
