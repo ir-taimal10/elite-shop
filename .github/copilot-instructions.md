@@ -1,0 +1,2 @@
+Lee primero `AGENTS.md` para el contexto del proyecto.
+Cuando se solicite agregar o publicar un producto nuevo, sigue exactamente el procedimiento de `docs/ADD_PRODUCT.md` (secciones, metadata en `src/productsMeta.js`, `npm run build`, PR/merge a `main`, verificación de `.github/workflows/deploy.yml` y respuesta final `"Se ha publicado correctamente."` solo cuando el despliegue en `main` haya terminado en éxito).
