@@ -2,7 +2,18 @@
 
 Sigue estos pasos en orden cada vez que el usuario pida agregar un producto nuevo a **La tienda élite**.
 
-## 1. Guardar la imagen en `assets/products/`
+## 1. Obtener y guardar la imagen en `assets/products/`
+Antes de pedir ayuda o fallar, revisa en orden dónde viene la imagen:
+1. ¿Ya existe el archivo en `assets/products/` o en otra ruta del workspace / `/tmp`? Si está fuera de `assets/products/`, muévelo o cópialo ahí.
+2. ¿Viene una URL descargable en el prompt o en el cuerpo de un Issue (ej. `https://github.com/user-attachments/assets/...`)? Intenta descargarla con `curl -fL "<url>" -o assets/products/<slug>.jpg` y valida con `file assets/products/<slug>.jpg` que sea una imagen real (no HTML de login/error).
+3. **Si el usuario adjuntó la imagen únicamente como vista inline en el chat de Copilot (sin archivo descargable en disco ni URL accesible):**
+   - **No** pidas usar un "botón de clip/archivo" (en la app móvil de GitHub las fotos del chat llegan solo como vista previa visual al modelo y no crean un archivo binario en el contenedor).
+   - Explica brevemente esa limitación y dale al usuario la forma directa de resolverlo desde el celular:
+     1. Entrar al repositorio `ir-taimal10/elite-shop` en GitHub → carpeta `assets/products/` → **Add file / Upload files** (o subir la foto ahí con nombre `<slug>.jpg`).
+     2. Avisar en el chat el nombre del archivo subido (o abrir un **Issue** con la imagen/URL) para completar `src/productsMeta.js`, compilar y publicar.
+   - Detente ahí sin abrir PR roto ni confirmar publicación.
+
+Convención del archivo:
 - Guarda la imagen en `assets/products/<slug>.<ext>` usando minúsculas, guiones medios y sin tildes ni espacios (ej. `cafe-del-sur.jpg`, `creatina-monohidratada.png`, `conjunto-deportivo-negro.jpg`).
 - Extensiones soportadas por `import.meta.glob` en `src/main.js`: `.jpg`, `.jpeg`, `.png`, `.webp`, `.avif`.
 - El `<slug>` (nombre del archivo sin extensión) debe coincidir exactamente con la clave en `PRODUCTS_META`.
