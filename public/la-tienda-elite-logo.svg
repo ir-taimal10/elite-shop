@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 470" width="740" height="470" fill="none">
+  <g transform="translate(-26, -100)">
+    <!-- Heart icon, Elite sky-blue (#94D4FF) -->
+    <path
+      d="M 592 384 C 582 340, 576 292, 584 265 C 593 240, 631 244, 650 278 C 679 256, 712 274, 708 310 C 704 341, 655 364, 592 384 Z"
+      fill="none"
+      stroke="#94D4FF"
+      stroke-width="11"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+
+    <!-- Eyebrow: "LA TIENDA" above "lite", reading "La tienda Élite" -->
+    <g fill="none" stroke="#09090B" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round">
+      <!-- L (x: 364..382, y: 158..190) -->
+      <path d="M 364 158 V 190 H 382"/>
+      <!-- A (x: 398..418) -->
+      <path d="M 398 190 L 408 158 L 418 190 M 401 180 H 415"/>
+      <!-- T (x: 446..466) -->
+      <path d="M 446 158 H 466 M 456 158 V 190"/>
+      <!-- I (x: 482) -->
+      <path d="M 482 158 V 190"/>
+      <!-- E (x: 499..515) -->
+      <path d="M 515 158 H 499 V 190 H 515 M 499 174 H 512"/>
+      <!-- N (x: 532..550) -->
+      <path d="M 532 190 V 158 L 550 190 V 158"/>
+      <!-- D (x: 568..586) -->
+      <path d="M 568 158 V 190 H 577 C 586 190, 588 158, 577 158 Z"/>
+      <!-- A (x: 602..622) -->
+      <path d="M 602 190 L 612 158 L 622 190 M 605 180 H 619"/>
+    </g>
+
+    <!-- Prominent Bold Handwritten "Élite" -->
+    <g fill="none" stroke="#09090B" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Acute accent over E -->
+      <path d="M 206 135 L 228 119" stroke-width="11"/>
+      <!-- E -->
+      <path d="M 215 224 C 240 190, 238 158, 212 158 C 175 158, 128 224, 125 270 C 122 302, 158 313, 214 307" stroke-width="20"/>
+      <path d="M 186 310 C 138 338, 60 416, 48 482 C 40 526, 76 550, 114 548 C 174 544, 248 474, 286 404 C 318 346, 338 274, 344 224 C 347 205, 340 199, 332 200 C 320 204, 309 258, 307 346 C 306 392, 322 431, 340 431 C 354 431, 368 400, 376 376" stroke-width="19.5"/>
+      <!-- i t e -->
+      <path d="M 376 376 C 374 402, 376 429, 388 430 C 400 430, 418 394, 433 302 C 429 354, 428 416, 442 429 C 454 438, 474 416, 502 397 C 526 384, 535 372, 520 368 C 504 365, 491 388, 494 412 C 497 430, 522 432, 546 416 C 555 410, 562 403, 567 397" stroke-width="18.5"/>
+      <circle cx="386" cy="345" r="8.2" fill="#09090B" stroke="none"/>
+      <path d="M 402 336 Q 446 332, 490 334" stroke-width="12.5"/>
+    </g>
+  </g>
+</svg>

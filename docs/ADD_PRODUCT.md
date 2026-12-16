@@ -1,45 +1,45 @@
 # Runbook: Incorporar y publicar un nuevo producto
 
-Sigue estos pasos en orden cada vez que el usuario pida agregar un producto nuevo al catálogo.
+Sigue estos pasos en orden cada vez que el usuario pida agregar un producto nuevo a **La tienda élite**.
 
 ## 1. Guardar la imagen en `assets/products/`
-- Guarda la imagen en `assets/products/<slug>.<ext>` usando minúsculas, guiones medios y sin tildes ni espacios (ej. `pijama-kuromi.jpg`, `cafe-del-sur.jpg`).
+- Guarda la imagen en `assets/products/<slug>.<ext>` usando minúsculas, guiones medios y sin tildes ni espacios (ej. `cafe-del-sur.jpg`, `creatina-monohidratada.png`, `conjunto-deportivo-negro.jpg`).
 - Extensiones soportadas por `import.meta.glob` en `src/main.js`: `.jpg`, `.jpeg`, `.png`, `.webp`, `.avif`.
 - El `<slug>` (nombre del archivo sin extensión) debe coincidir exactamente con la clave en `PRODUCTS_META`.
 
-## 2. Secciones de la página y categoría
-Las secciones actuales definidas en `index.html` dentro de `<nav class="nav-filters">` son:
-- `all` → **Todas** (incluye todos los productos automáticamente).
-- `2p` → **2 Piezas** (`category: "2p"`).
-- `3p` → **3 Piezas** (`category: "3p"`).
+## 2. Asignar o crear sección en `src/productsMeta.js`
+Las secciones base definidas en `SECTIONS` (`src/productsMeta.js`) son:
+- `pijamas` → **Pijamas**
+- `suplementos` → **Suplementos**
+- `variedades` → **Variedades** *(sección por defecto si el producto es único y no encaja en otra)*
+- `ropa-deportiva` → **Ropa deportiva**
 
-Cómo asignar sección:
-- Si encaja en una sección existente, usa `category: "2p"` o `category: "3p"`.
-- Si el producto requiere una sección nueva que no existe aún, agrega el botón en `index.html` dentro de `<nav class="nav-filters">`:
-  ```html
-  <button class="filter-btn" data-filter="<nueva-cat>" type="button"><Nombre visible></button>
-  ```
-  y asigna `category: "<nueva-cat>"` en `src/productsMeta.js`.
+Reglas de sección:
+- Si encaja en una sección existente, usa su `id` en `category`.
+- **Si el producto es único y no encaja en ninguna sección existente, asígnalo a `category: "variedades"`** (que además es el valor de `DEFAULT_PRODUCT.category`).
+- Si el producto inaugura una nueva categoría recurrente, agrega `{ id: "<nueva-cat>", label: "<Nombre>" }` al arreglo `SECTIONS` en `src/productsMeta.js` (la barra `#nav-filters` se renderiza automáticamente desde `SECTIONS`).
 
 ## 3. Asociar metadata al ítem en `src/productsMeta.js`
 Agrega la entrada `PRODUCTS_META["<slug>"]` con estos campos:
-- `name` *(string)*: título corto para la tarjeta (ej. `"Pijama Kuromi"`).
-- `category` *(string)*: `"2p"`, `"3p"` o el `data-filter` de la sección correspondiente.
-- `categoryLabel` *(string)*: subtítulo en el modal Quick View (ej. `"2 Piezas · Entrega inmediata"`).
-- `price` *(number)*: precio entero en COP sin puntos ni `$` (ej. `85000`). Si el usuario no indica precio, usa `DEFAULT_PRODUCT.price` (`85000`).
-- `availableSizes` *(string[])*: tallas disponibles tomadas de `ALL_SIZES` (`["XS", "S", "M", "L", "XL"]`). Las tallas que no estén en el arreglo se renderizan automáticamente tachadas.
-- `description` *(string)*: descripción breve para el modal Quick View incorporando los detalles pedidos por el usuario.
-- `order` *(number)*: orden de aparición en la grilla (usa el siguiente entero consecutivo al último producto existente, o un número menor si debe mostrarse primero).
+- `name` *(string)*: nombre corto visible en la tarjeta (ej. `"Café del Sur"`).
+- `category` *(string)*: `"pijamas"`, `"suplementos"`, `"variedades"`, `"ropa-deportiva"` o nueva sección.
+- `categoryLabel` *(string)*: subtítulo en el modal Quick View (ej. `"Variedades · Entrega inmediata"`).
+- `price` *(number)*: precio entero en COP sin puntos ni `$` (ej. `45000`). Si el usuario no indica precio, usa `DEFAULT_PRODUCT.price` (`85000`).
+- `availableSizes` *(string[])*:
+  - Para ropa (`pijamas`, `ropa-deportiva`): subconjunto de `ALL_SIZES` (`["XS", "S", "M", "L", "XL"]`).
+  - Para ítems sin talla (`variedades`, `suplementos`): usa `[]` para ocultar los cuadros de talla, o variantes personalizadas si aplican (ej. `["250g", "500g"]`).
+- `description` *(string)*: descripción clara incorporando los detalles pedidos por el usuario (ej. `"Buen café del sur, disponible para entrega inmediata."`).
+- `order` *(number)*: entero incremental para controlar su posición en la grilla.
 
-Ejemplo:
+Ejemplo (producto único en Variedades):
 ```js
-"pijama-kuromi": {
-  name: "Pijama Kuromi",
-  category: "2p",
-  categoryLabel: "2 Piezas · Entrega inmediata",
-  price: 85000,
-  availableSizes: ["S", "M", "L"],
-  description: "Conjunto de 2 piezas con estampado de Kuromi, tela suave y entrega inmediata.",
+"cafe-del-sur": {
+  name: "Café del Sur",
+  category: "variedades",
+  categoryLabel: "Variedades · Entrega inmediata",
+  price: 38000,
+  availableSizes: [],
+  description: "Buen café del sur de origen seleccionado, listo para entrega inmediata.",
   order: 10
 }
 ```
@@ -49,13 +49,13 @@ Ejemplo:
 npm ci
 npm run build
 ```
-Verifica que la nueva imagen aparezca emitida dentro de `dist/assets/` y que el comando termine sin errores.
+Verifica que la nueva imagen aparezca emitida dentro de `dist/assets/` y que el build termine sin errores.
 
 ## 5. Crear PR y hacer merge a `main`
 1. Crea una rama desde `main` actualizada y sube tus cambios:
    ```bash
    git checkout -b feat/add-<slug>
-   git add assets/products/<slug>.<ext> src/productsMeta.js index.html
+   git add assets/products/<slug>.<ext> src/productsMeta.js
    git commit -m "feat: agregar <name>"
    git push -u origin feat/add-<slug>
    ```
@@ -63,14 +63,14 @@ Verifica que la nueva imagen aparezca emitida dentro de `dist/assets/` y que el 
    ```bash
    gh pr create --base main --head feat/add-<slug> \
      --title "feat: agregar <name>" \
-     --body "Incorpora <name> en assets/products/<slug>.<ext> con su metadata en src/productsMeta.js."
+     --body "Incorpora <name> en assets/products/<slug>.<ext> dentro de la sección <category> y su metadata en src/productsMeta.js."
    ```
 3. Haz merge del PR a `main`:
    ```bash
    gh pr merge --squash --delete-branch
    ```
 
-> **Nota sobre permisos en entornos sandbox (ej. GitHub Copilot Cloud):** si tu entorno no tiene permisos para hacer merge directo sobre `main`, deja el PR listo y **no** confirmes publicación; informa al usuario que solo falta aprobar/mergear el PR para disparar el despliegue.
+> **Nota sobre permisos en entornos sandbox (ej. GitHub Copilot Cloud):** si tu entorno no tiene permisos para hacer merge directo sobre `main`, deja el PR listo y **no** confirmes publicación; informa al usuario que falta aprobar/mergear el PR para disparar el despliegue.
 
 ## 6. Disparar y verificar GitHub Actions (`deploy.yml`)
 El push/merge a `main` dispara automáticamente `.github/workflows/deploy.yml` (**Deploy Elite Store to GitHub Pages**).
@@ -89,4 +89,4 @@ gh run watch --exit-status
 
 > Se ha publicado correctamente.
 
-Incluye además el resumen del ítem agregado (nombre, sección, precio y tallas) y la URL pública: https://ir-taimal10.github.io/elite-shop/
+Incluye además el resumen del ítem agregado (nombre, sección, precio, opciones/tallas si aplica) y la URL pública: https://ir-taimal10.github.io/elite-shop/

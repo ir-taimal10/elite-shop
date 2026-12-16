@@ -7,6 +7,7 @@ import {
   ALL_SIZES,
   DEFAULT_PRODUCT,
   PRODUCTS_META,
+  SECTIONS,
   WHATSAPP_NUMBER
 } from "./productsMeta.js";
 
@@ -36,7 +37,9 @@ function buildProductsCatalog() {
         category: meta.category || DEFAULT_PRODUCT.category,
         categoryLabel: meta.categoryLabel || DEFAULT_PRODUCT.categoryLabel,
         price: meta.price ?? DEFAULT_PRODUCT.price,
-        availableSizes: meta.availableSizes || DEFAULT_PRODUCT.availableSizes,
+        availableSizes: Array.isArray(meta.availableSizes)
+          ? meta.availableSizes
+          : DEFAULT_PRODUCT.availableSizes,
         description: meta.description || DEFAULT_PRODUCT.description,
         order: meta.order ?? Number.MAX_SAFE_INTEGER
       };
@@ -46,6 +49,23 @@ function buildProductsCatalog() {
 
 const PRODUCTS = buildProductsCatalog();
 
+function buildSectionsList() {
+  const list = [...SECTIONS];
+  const knownIds = new Set(list.map((s) => s.id));
+  PRODUCTS.forEach((product) => {
+    if (product.category && !knownIds.has(product.category)) {
+      knownIds.add(product.category);
+      list.push({
+        id: product.category,
+        label: formatTitleFromId(product.category)
+      });
+    }
+  });
+  return list;
+}
+
+const ACTIVE_SECTIONS = buildSectionsList();
+
 const state = {
   filter: "all",
   selectedSizes: {},
@@ -53,12 +73,14 @@ const state = {
   activeProductId: null
 };
 
+const navFiltersEl = document.getElementById("nav-filters");
 const gridEl = document.getElementById("product-grid");
 const catalogCountEl = document.getElementById("catalog-count");
 const bagCountEl = document.getElementById("bag-count");
 const bagItemsEl = document.getElementById("bag-items");
 const bagTotalEl = document.getElementById("bag-total");
 const quickviewBackdrop = document.getElementById("quickview-backdrop");
+const qvSizesWrap = document.getElementById("qv-sizes-wrap");
 const bagBackdrop = document.getElementById("bag-backdrop");
 const mobileBagBar = document.getElementById("mobile-bag-bar");
 const mobileBagBtn = document.getElementById("mobile-bag-btn");
@@ -70,17 +92,42 @@ function formatCOP(amount) {
 }
 
 function getDefaultSize(product) {
+  if (!product.availableSizes || product.availableSizes.length === 0) {
+    return null;
+  }
   return state.selectedSizes[product.id] || product.availableSizes[0];
+}
+
+function renderFilters() {
+  navFiltersEl.innerHTML = "";
+  ACTIVE_SECTIONS.forEach((section) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "filter-btn" + (state.filter === section.id ? " is-active" : "");
+    btn.dataset.filter = section.id;
+    btn.textContent = section.label;
+    btn.addEventListener("click", () => {
+      state.filter = section.id;
+      renderFilters();
+      renderProducts();
+    });
+    navFiltersEl.appendChild(btn);
+  });
 }
 
 function createSizeButtons(product, onSelect, highlightDefault = false) {
   const fragment = document.createDocumentFragment();
+  const sizes = product.availableSizes || [];
+  if (sizes.length === 0) return fragment;
+
+  const isStandardClothingSizes = sizes.every((s) => ALL_SIZES.includes(s));
+  const optionsToRender = isStandardClothingSizes ? ALL_SIZES : sizes;
   const activeSize = highlightDefault
     ? getDefaultSize(product)
     : state.selectedSizes[product.id];
 
-  ALL_SIZES.forEach((size) => {
-    const isAvailable = product.availableSizes.includes(size);
+  optionsToRender.forEach((size) => {
+    const isAvailable = sizes.includes(size);
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "size-box";
@@ -94,7 +141,7 @@ function createSizeButtons(product, onSelect, highlightDefault = false) {
       if (size === activeSize) {
         btn.classList.add("is-selected");
       }
-      btn.setAttribute("aria-label", `Seleccionar talla ${size}`);
+      btn.setAttribute("aria-label", `Seleccionar ${size}`);
       btn.addEventListener("click", (event) => {
         event.stopPropagation();
         state.selectedSizes[product.id] = size;
@@ -113,8 +160,16 @@ function renderProducts() {
     ? PRODUCTS
     : PRODUCTS.filter((p) => p.category === state.filter);
 
-  catalogCountEl.textContent = `${filtered.length} ${filtered.length === 1 ? "prenda" : "prendas"}`;
+  catalogCountEl.textContent = `${filtered.length} ${filtered.length === 1 ? "producto" : "productos"}`;
   gridEl.innerHTML = "";
+
+  if (filtered.length === 0) {
+    const empty = document.createElement("p");
+    empty.className = "catalog-empty";
+    empty.textContent = "Próximamente nuevos productos en esta sección.";
+    gridEl.appendChild(empty);
+    return;
+  }
 
   filtered.forEach((product) => {
     const card = document.createElement("article");
@@ -141,10 +196,14 @@ function renderProducts() {
 
     media.appendChild(img);
     media.appendChild(quickAdd);
+    card.appendChild(media);
 
-    const sizeRow = document.createElement("div");
-    sizeRow.className = "size-row";
-    sizeRow.appendChild(createSizeButtons(product, () => renderProducts()));
+    if (product.availableSizes.length > 0) {
+      const sizeRow = document.createElement("div");
+      sizeRow.className = "size-row";
+      sizeRow.appendChild(createSizeButtons(product, () => renderProducts()));
+      card.appendChild(sizeRow);
+    }
 
     const title = document.createElement("h3");
     title.className = "product-title";
@@ -163,15 +222,13 @@ function renderProducts() {
       const chosenSize = getDefaultSize(product);
       addToBag(product.id, chosenSize);
       mobileAdd.classList.add("is-added");
-      mobileAdd.textContent = `Agregado (${chosenSize})`;
+      mobileAdd.textContent = chosenSize ? `Agregado (${chosenSize})` : "Agregado";
       window.setTimeout(() => {
         mobileAdd.classList.remove("is-added");
         mobileAdd.textContent = "Agregar";
       }, 1200);
     });
 
-    card.appendChild(media);
-    card.appendChild(sizeRow);
     card.appendChild(title);
     card.appendChild(price);
     card.appendChild(mobileAdd);
@@ -235,7 +292,8 @@ function renderBag() {
 
     const meta = document.createElement("p");
     meta.className = "bag-item-meta";
-    meta.textContent = `Talla ${item.size} · Cant. ${item.qty} · ${formatCOP(product.price * item.qty)}`;
+    const sizePrefix = item.size ? `Talla ${item.size} · ` : "";
+    meta.textContent = `${sizePrefix}Cant. ${item.qty} · ${formatCOP(product.price * item.qty)}`;
 
     info.appendChild(title);
     info.appendChild(meta);
@@ -270,12 +328,17 @@ function openQuickView(productId) {
 
   const qvSizes = document.getElementById("qv-sizes");
   qvSizes.innerHTML = "";
-  qvSizes.appendChild(
-    createSizeButtons(product, () => {
-      renderProducts();
-      openQuickView(productId);
-    }, true)
-  );
+  if (product.availableSizes.length > 0) {
+    qvSizesWrap.hidden = false;
+    qvSizes.appendChild(
+      createSizeButtons(product, () => {
+        renderProducts();
+        openQuickView(productId);
+      }, true)
+    );
+  } else {
+    qvSizesWrap.hidden = true;
+  }
 
   quickviewBackdrop.hidden = false;
 }
@@ -293,15 +356,6 @@ function closeBag() {
   bagBackdrop.hidden = true;
 }
 
-document.querySelectorAll(".filter-btn").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("is-active"));
-    btn.classList.add("is-active");
-    state.filter = btn.dataset.filter;
-    renderProducts();
-  });
-});
-
 document.getElementById("qv-close").addEventListener("click", closeQuickView);
 quickviewBackdrop.addEventListener("click", (e) => {
   if (e.target === quickviewBackdrop) closeQuickView();
@@ -313,7 +367,8 @@ document.getElementById("qv-add").addEventListener("click", () => {
 
   const size = getDefaultSize(product);
   addToBag(product.id, size);
-  document.getElementById("qv-feedback").textContent = `Agregado: ${product.name} (Talla ${size})`;
+  const sizeLabel = size ? ` (${size})` : "";
+  document.getElementById("qv-feedback").textContent = `Agregado: ${product.name}${sizeLabel}`;
 });
 
 document.getElementById("bag-trigger").addEventListener("click", openBag);
@@ -334,10 +389,11 @@ document.getElementById("bag-order").addEventListener("click", () => {
 
   const lines = state.bag.map((item) => {
     const product = PRODUCTS.find((p) => p.id === item.productId);
-    return `• ${product.name} (Talla ${item.size}) x${item.qty} - ${formatCOP(product.price * item.qty)}`;
+    const sizeText = item.size ? ` (${item.size})` : "";
+    return `• ${product.name}${sizeText} x${item.qty} - ${formatCOP(product.price * item.qty)}`;
   });
 
-  const message = encodeURIComponent(`Hola Elite Store, me interesa pedir:\n${lines.join("\n")}`);
+  const message = encodeURIComponent(`Hola La tienda élite, me interesa pedir:\n${lines.join("\n")}`);
   const baseUrl = WHATSAPP_NUMBER
     ? `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`
     : `https://wa.me/?text=${message}`;
@@ -351,5 +407,6 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
+renderFilters();
 renderProducts();
 renderBag();

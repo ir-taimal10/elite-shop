@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Elite Store — Catálogo</title>
+  <title>La tienda élite — Catálogo</title>
   <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=2" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -12,14 +12,10 @@
 <body>
   <header class="site-header">
     <div class="header-inner">
-      <nav class="nav-filters" aria-label="Categorías">
-        <button class="filter-btn is-active" data-filter="all" type="button">Todas</button>
-        <button class="filter-btn" data-filter="2p" type="button">2 Piezas</button>
-        <button class="filter-btn" data-filter="3p" type="button">3 Piezas</button>
-      </nav>
+      <nav class="nav-filters" id="nav-filters" aria-label="Secciones"></nav>
 
-      <a class="brand-logo" href="#" aria-label="Elite Store Inicio">
-        <img src="./elite-store-logo-heart.svg" alt="Elite Store" />
+      <a class="brand-logo" href="#" aria-label="La tienda élite Inicio">
+        <img src="./la-tienda-elite-logo.svg" alt="La tienda élite" />
       </a>
 
       <div class="header-actions">
@@ -37,8 +33,8 @@
 
   <main class="catalog-main">
     <div class="catalog-meta">
-      <span class="catalog-title">Pijamas · Entrega inmediata</span>
-      <span class="catalog-count" id="catalog-count">0 prendas</span>
+      <span class="catalog-title">Catálogo · Entrega inmediata</span>
+      <span class="catalog-count" id="catalog-count">0 productos</span>
     </div>
 
     <section class="product-grid" id="product-grid" aria-label="Catálogo de productos"></section>
@@ -46,7 +42,7 @@
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <span>Elite Store</span>
+      <span>La tienda élite</span>
       <span>Envíos nacionales · Entrega inmediata</span>
     </div>
   </footer>
@@ -64,8 +60,8 @@
         <p class="qv-price" id="qv-price"></p>
         <p class="qv-desc" id="qv-desc"></p>
 
-        <div class="qv-sizes-wrap">
-          <span class="qv-sizes-label">Talla</span>
+        <div class="qv-sizes-wrap" id="qv-sizes-wrap">
+          <span class="qv-sizes-label">Talla / Opción</span>
           <div class="size-row qv-size-row" id="qv-sizes"></div>
         </div>
 
